@@ -1466,3 +1466,29 @@ select:focus-visible,
   .cs-phones { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
   .cs-logos { grid-template-columns: 1fr 1fr; padding: 24px; }
 }
+
+/* ==========================================
+   Home page
+   ========================================== */
+.home-hero { padding: 72px 0 96px; }
+.home-hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; }
+.home-hero h1 { font-family: var(--font-heading); font-size: clamp(3rem, 6vw, 4.75rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.home-role { margin-top: 36px; font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.35; text-wrap: balance; }
+.home-lead { margin-top: 28px; font-size: 1.15rem; line-height: 1.7; max-width: 34em; }
+.home-lead a { border-bottom: 1px solid var(--color-yellow); }
+.home-note { margin-top: 16px; color: var(--color-muted); max-width: 36em; }
+.home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
+.home-btn { display: inline-block; padding: 13px 26px; border-radius: 4px; background: var(--color-yellow); color: #111; font-weight: 600; }
+.home-link { display: inline-block; padding: 10px 0; color: var(--color-yellow); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.home-photo { aspect-ratio: 4 / 5; overflow: hidden; }
+.home-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 50%; }
+.home-work { padding: 80px 0 40px; background: var(--color-light); scroll-margin-top: var(--nav-height); }
+.home-work-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+.home-work-head h2 { font-family: var(--font-heading); font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 600; line-height: 1.2; }
+.home-card-text { margin-top: 8px; font-size: 0.95rem; line-height: 1.65; color: var(--color-muted); max-width: 34em; }
+@media (max-width: 860px) {
+  .home-hero { padding: 48px 0 56px; }
+  .home-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .home-photo { aspect-ratio: 1 / 1; }
+  .home-work { padding: 56px 0 16px; }
+}
