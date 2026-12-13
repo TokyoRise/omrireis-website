@@ -1,14 +1,15 @@
 /*!
  * Cookie consent for omrireis.com
  * Renders a small banner on first visit and remembers the choice in a
- * first-party cookie (or_cookie_consent) for 12 months. Declining halts
- * Google Analytics so no additional GA cookies are written.
+ * first-party cookie (or_cookie_consent) for 12 months. Google Analytics is
+ * loaded only after the visitor accepts.
  */
 (function () {
   'use strict';
 
   var COOKIE_NAME = 'or_cookie_consent';
   var COOKIE_DAYS = 365;
+  var GA_ID = 'G-L5MY6YV2SE';
 
   function readConsent() {
     var match = document.cookie.match(new RegExp('(?:^|;\\s*)' + COOKIE_NAME + '=([^;]+)'));
@@ -22,8 +23,19 @@
       '; expires=' + d.toUTCString() + '; path=/; SameSite=Lax';
   }
 
+  function loadGA() {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+
   function disableGA() {
-    window['ga-disable-G-L5MY6YV2SE'] = true;
+    window['ga-disable-' + GA_ID] = true;
     try {
       document.cookie.split(';').forEach(function (c) {
         var name = c.split('=')[0].trim();
@@ -43,7 +55,7 @@
     bar.innerHTML =
       '<p class="cookie-banner__text">' +
         'This site uses cookies to measure traffic via Google Analytics. ' +
-        'See our <a href="privacy.html">Privacy Policy</a> for details.' +
+        'See our <a href="/privacy.html">Privacy Policy</a> for details.' +
       '</p>' +
       '<div class="cookie-banner__buttons">' +
         '<button type="button" class="cookie-banner__btn cookie-banner__btn--decline" data-consent="decline">Decline</button>' +
@@ -56,7 +68,8 @@
       if (!btn) return;
       var choice = btn.getAttribute('data-consent');
       writeConsent(choice);
-      if (choice === 'decline') disableGA();
+      if (choice === 'accept') loadGA();
+      else disableGA();
       bar.remove();
     });
   }
@@ -67,7 +80,10 @@
       disableGA();
       return;
     }
-    if (consent === 'accept') return;
+    if (consent === 'accept') {
+      loadGA();
+      return;
+    }
     // No choice yet — show the banner
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', buildBanner);

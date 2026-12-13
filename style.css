@@ -1390,6 +1390,9 @@ select:focus-visible,
     align-items: stretch;
     text-align: center;
   }
+  .cookie-banner__text {
+    flex: 0 0 auto;
+  }
   .cookie-banner__buttons {
     justify-content: center;
   }
